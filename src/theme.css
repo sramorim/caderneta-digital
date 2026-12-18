@@ -1,0 +1,148 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --text-4xl: 36px;
+  --text-4xl--line-height: 40px;
+  --text-5xl: 48px;
+  --text-5xl--line-height: 52px;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: #f4eee3;
+  --bg-deep: #eae1cf;
+  --surface: #fffdf8;
+  --glass: rgba(255, 253, 248, 0.72);
+  --glass-strong: rgba(255, 253, 248, 0.92);
+  --surface-alt: #efe8da;
+  --text: #262019;
+  --dim: #7a6f5e;
+  --border: rgba(96, 78, 52, 0.16);
+  --accent: #a85f14;
+  --accent-deep: #8a4c0d;
+  --accent-soft: #f7e8d2;
+  --on-accent: #fffaf2;
+  --good: #2e7d46;
+  --good-soft: #e2f0e4;
+  --danger: #b3261e;
+  --danger-soft: #fae7e3;
+  --warn: #9a6206;
+  --warn-soft: #f9ecd2;
+  --shadow-card: 0 1px 2px rgba(74, 55, 25, 0.05), 0 10px 30px -12px rgba(74, 55, 25, 0.22);
+  --shadow-pop: 0 2px 6px rgba(74, 55, 25, 0.08), 0 24px 48px -16px rgba(74, 55, 25, 0.35);
+  --radius: 18px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #171310;
+    --bg-deep: #100d0a;
+    --surface: #221d17;
+    --glass: rgba(34, 29, 23, 0.72);
+    --glass-strong: rgba(34, 29, 23, 0.94);
+    --surface-alt: #2b251e;
+    --text: #f3ecdf;
+    --dim: #a89a85;
+    --border: rgba(230, 205, 160, 0.16);
+    --accent: #e2a558;
+    --accent-deep: #e2a558;
+    --accent-soft: #3a2c18;
+    --on-accent: #241708;
+    --good: #7cc793;
+    --good-soft: #1e3325;
+    --danger: #f0938a;
+    --danger-soft: #3c231f;
+    --warn: #eec27f;
+    --warn-soft: #38301d;
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 30px -12px rgba(0, 0, 0, 0.55);
+    --shadow-pop: 0 2px 6px rgba(0, 0, 0, 0.35), 0 24px 48px -16px rgba(0, 0, 0, 0.65);
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  background:
+    radial-gradient(120% 60% at 85% -10%, rgba(196, 124, 42, 0.16), transparent 55%),
+    radial-gradient(90% 50% at -10% 0%, rgba(196, 124, 42, 0.08), transparent 50%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
+  background-attachment: fixed;
+}
+
+.money {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.glass {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+}
+
+.press {
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+.press:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) {
+  .press:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-pop);
+  }
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@keyframes sheet-up {
+  from { transform: translateY(24px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.sheet-in {
+  animation: sheet-up 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in {
+  animation: fade-in 0.35s ease both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet-in, .fade-in { animation: none; }
+  .press, .press:active, .press:hover { transform: none; transition: none; }
+}
+
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.75rem;
+  }
+}
